@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Birthday Orbit</title>
+  <meta name="claude:search" content="A 3D birthday photo carousel. Photos orbit a glowing Happy Birthday greeting; drag to spin or use Previous, Next and Pause. Neon pink and blue on a starry purple night.">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stars" aria-hidden="true"></div>
+  <main>
+    <section class="screen" id="gift">
+      <h2>You have a surprise!</h2>
+      <button id="box" aria-label="Open the gift">🎁</button>
+      <p>Tap the box to open it</p>
+    </section>
+
+    <section class="screen" id="wishes" hidden>
+      <h2>Happy Birthday! 🎂</h2>
+      <p class="panel">“May your smile shine brighter than every candle,<br>may every dream of yours find its way to you.”</p>
+      <button data-go="gallery">See our memories ›</button>
+    </section>
+
+    <section class="screen" id="gallery" hidden>
+    <div id="stage">
+      <div id="scene">
+        <div id="ring"></div>
+        <div id="center-photo" aria-label="Rotating birthday memories"><img id="center-photo-img" src="images/photo1.jpg" alt="Birthday memory"></div>
+        <h1>HAPPY<br>BIRTHDAY</h1>
+      </div>
+    </div>
+    <nav aria-label="Carousel controls">
+      <button id="prev">‹ Previous</button>
+      <button id="play">Pause</button>
+      <button id="next">Next ›</button>
+    </nav>
+      <button data-go="wish">Make a wish ✨</button>
+    </section>
+
+    <section class="screen" id="wish" hidden>
+      <h2>Make a wish</h2>
+      <p>This message stays between you and the stars.</p>
+      <button id="write">Write your wish ✍️</button>
+      <div id="envelope" hidden>
+        <textarea id="text" aria-label="Your wish" placeholder="Write your wish here…"></textarea>
+        <div id="flap" aria-hidden="true">💌</div>
+      </div>
+      <p id="status" aria-live="polite"></p>
+      <button id="send" hidden>Send to the stars ⭐</button>
+    </section>
+  </main>
+  <audio id="song" src="audio/song.mp3" loop preload="auto"></audio>
+  <button id="music" hidden>🔊 Music on</button>
+  <script src="script.js"></script>
+</body>
+</html>
